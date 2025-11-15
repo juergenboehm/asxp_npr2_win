@@ -3,8 +3,7 @@
 #include <cuda_runtime.h>
 #include <device_launch_parameters.h>
 
-#include <helper_cuda.h>
-
+#include "cuda_util.h"
 #define CCE checkCudaErrors
 
 #include <iostream>
@@ -22,9 +21,9 @@ using namespace std;
 
 const int gl_win_size = 800;
 
-const double phong_exponent = 1.5;
+__constant__ double phong_exponent = 1.5;
 
-const double zeye_global = 25;
+__constant__ double zeye_global = 25;
 
 __device__ int akt_deg_global;
 
@@ -490,7 +489,7 @@ __global__ void cuda_init_f3_diff()
 
 
 
-const double clip_radius = 8; //20;
+__constant__ double clip_radius = 8; //20;
 
 __device__ inline bool cuda_in_clip_radius(double x, double y, double z)
 {
@@ -802,6 +801,20 @@ __global__ void compute_colmat(double a, double b, int xmax, int ymax,
 
 #define THREAD_NUMXY 16
 
+
+// --- Fehler-Wrapper nur für Host-Runtime-API ---------------------------
+static void check(const char* msg, cudaError_t err)
+{
+	if (err != cudaSuccess)
+	{
+		std::fprintf(stderr, "%s failed: %s (%d)\n",
+			msg, cudaGetErrorString(err), (int)err);
+		std::fflush(stderr);
+		std::abort();
+	}
+}
+
+
 void gpu_compute_colmat(double a, double b, int xmax, int ymax, const cudaPoly3 & f3_h,
 		double euler_phi, double euler_theta, double euler_psi,
 		int *colmat_r, int *colmat_g, int *colmat_b) {
@@ -838,11 +851,34 @@ void gpu_compute_colmat(double a, double b, int xmax, int ymax, const cudaPoly3 
 
 	//print_cudaPoly3(f3_h);
 
-	printf("sizeof(cudaPoly3) = %ld\n ", sizeof(cudaPoly3));
+	printf("sizeof(cudaPoly3) = %zd\n ", sizeof(cudaPoly3));
+
+
+	std::printf("=== asxp_TestCudaInit ===\n");
+
+	int count = 0;
+	check("cudaGetDeviceCount", cudaGetDeviceCount(&count));
+	std::printf("cudaGetDeviceCount -> %d devices\n", count);
+
+	check("cudaSetDevice(0)", cudaSetDevice(0));
+
+	cudaDeviceProp prop{};
+	check("cudaGetDeviceProperties", cudaGetDeviceProperties(&prop, 0));
+	std::printf("Device 0: %s, CC %d.%d\n",
+		prop.name, prop.major, prop.minor);
+
+	check("cudaFree(0)", cudaFree(0));
+
+	std::printf("CUDA basic init OK\n");
+	std::fflush(stdout);
+
+	cudaDeviceProp prop1;
+	cudaGetDeviceProperties(&prop1, 0);
+	printf("Device name=%s CC=%d . %d\n", prop1.name, prop1.major, prop1.minor);
 
 	x_prepare_binom<<<1,1>>>();
 
-	cudaDeviceSynchronize();
+	CCE(cudaDeviceSynchronize());
 
 	//x_print_binom<<<1,1>>>();
 

@@ -140,7 +140,7 @@ void Integrator::integrate_from(double x1, double y1)
 
 	line_samples = forward_part;
 
-	cout << "integrate_from: total points of integration = " << line_samples.size() << endl;
+	//cout << "integrate_from: total points of integration = " << line_samples.size() << endl;
 }
 
 //
@@ -252,7 +252,7 @@ void Integrator::integrate_flow(double xstart, double ystart, double h) {
 	//double v2x;
 	//double v2y;
 
-	cout << "enter integrate_flow..." << endl;
+	//cout << "enter integrate_flow..." << endl;
 
 	get_vector(vf1, x0, y0, xmax, ymax, v1x, v1y);
 	//get_vector(vf2, x0, y0, xmax, ymax, v2x, v2y);

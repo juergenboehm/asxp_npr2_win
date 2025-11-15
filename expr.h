@@ -6,7 +6,7 @@
 #include <map>
 #include <iostream>
 
-#include <poly.h>
+#include "poly.h"
 
 
 #define EXPR_NODE	0

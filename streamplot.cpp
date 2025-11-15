@@ -116,15 +116,15 @@ void Streamplot::compute_d_fringe(Streamline & curr_streaml, double d, Pointrast
 	PrastPointClassifier is_near_d(prast);
 
 	distance_d_list(d,	curr_streaml.line_samples, aux_list);
-	cout << "before remove points len = " << aux_list.size() << endl;
+	//cout << "before remove points len = " << aux_list.size() << endl;
 	remove_points(is_near_d, aux_list, curr_fringe);
-	cout << "after remove points len = " << curr_fringe.size() << endl;
+	//cout << "after remove points len = " << curr_fringe.size() << endl;
 
 }
 
 void Streamplot::prast_update(Point2DList & plist)
 {
-	cout << "prast_update: old_size = " << prast.count_points() << endl;
+	//cout << "prast_update: old_size = " << prast.count_points() << endl;
 	for(Point2DListIterator pit = plist.begin(); pit != plist.end(); ++pit) {
 		double xval = pit->x;
 		double yval = pit->y;
@@ -134,7 +134,7 @@ void Streamplot::prast_update(Point2DList & plist)
 		prast.enter_xy(xval, yval, xind, yind);
 
 	}
-	cout << "prast_update: new_size = " << prast.count_points() << endl;
+	//cout << "prast_update: new_size = " << prast.count_points() << endl;
 
 }
 
@@ -205,7 +205,7 @@ void Streamplot::compute_stream_field(double xseed, double yseed, bool init_comp
 
 		int cnt_seeds = 0;
 
-		cout << "d_fringe_size start = " << curr_fringe_d.size() << endl;
+		//cout << "d_fringe_size start = " << curr_fringe_d.size() << endl;
 
 #ifdef SHOW_FRINGE
 		cin.get();
@@ -240,7 +240,7 @@ void Streamplot::compute_stream_field(double xseed, double yseed, bool init_comp
 				continue;
 			}
 
-			cout << "line_samples len = " << csl.line_samples.size() << endl;
+			//cout << "line_samples len = " << csl.line_samples.size() << endl;
 
 			prast_update(csl.line_samples);
 
@@ -252,7 +252,7 @@ void Streamplot::compute_stream_field(double xseed, double yseed, bool init_comp
 			remove_points(is_near_d, curr_fringe_d, new_fringe_d);
 			curr_fringe_d = new_fringe_d;
 
-			cout << "d_fringe_size iter = " << curr_fringe_d.size() << endl;
+			//cout << "d_fringe_size iter = " << curr_fringe_d.size() << endl;
 
 			++cnt_seeds;
 		}

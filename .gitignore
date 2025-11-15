@@ -1,0 +1,33 @@
+# VS files
+*.user
+*.suo
+*.VC.db
+.vs/
+*.vcxproj*
+*.sln
+
+# CMake build
+build/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# Qt
+moc_*
+ui_*
+qrc_*
+
+# General
+*.obj
+*.log
+*.exe
+*.dll
+*.pdb
+*.ilk
+*.idb
+*.ncb
+*.aps
+*.pch
+*.res
+*.bak

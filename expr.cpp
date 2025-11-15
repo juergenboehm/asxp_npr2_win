@@ -353,6 +353,10 @@ Ex FactExpr::create(Ex a) {
 	case EXPR_VAL:	return create(dynamic_cast<ExprVal*>(a._impl)->val);
 	case EXPR_NODE: return create((dynamic_cast<ExprNode*>(a._impl)->car),
 										(dynamic_cast<ExprNode*>(a._impl)->cdr));
+	//default:
+	//	// Unerwarteter Typ: Fallback
+	//	return nilEx;
+
 	}
 }
 
@@ -724,6 +728,7 @@ int ex_to_poly(Ex e, Poly<double> & pol)
 	{
 		return 0;
 	}
+//	return 0;
 }
 
 Ex eval_statement(Ex & stat, ExEnviron & env, Poly<double> & retpoly)

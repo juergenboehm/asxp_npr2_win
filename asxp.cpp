@@ -297,8 +297,9 @@ void PaintHelper::compute_colmat(double a, double b, int xmax, int ymax)
 	pp.init_f3_diff(pp.f3);
 
 #ifdef RANDOM_COLMAT
-	for (x = 0; x < ScreenWidget::gl_win_size; ++x) {
-		for( y = 0; y < ScreenWidget::gl_win_size; ++y) {
+
+	for (x = 0; x < gl_win_size; ++x) {
+		for( y = 0; y < gl_win_size; ++y) {
 			mref(colmat_r, x, y) = RAND_COL;
 			mref(colmat_g, x, y) = RAND_COL;
 			mref(colmat_b, x, y) = RAND_COL;
@@ -776,7 +777,7 @@ void PaintHelper::paint(QPainter *painter, QPaintEvent *event, bool mouse_moved,
 
 	}
 
-    char buf[128];
+    char buf[1024];
     sprintf(buf, "%.3f %.3f", a, b);
     painter->setPen(QPen(Qt::blue));
     painter->drawText(100,100, QString(buf));

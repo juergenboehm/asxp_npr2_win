@@ -1,29 +1,14 @@
-
 #ifndef __timing_h
 #define __timing_h
-
-#include <sys/time.h>
-
+#include <chrono>
 class Timing {
-
 public:
-	Timing() {};
-
-	void start();
-	void stop();
-
-	double elapsed();
-
+    Timing() = default;
+    void start();
+    void stop();
+    double elapsed() const;
 private:
-
-	timeval begin;
-    timeval current;
-
+    std::chrono::steady_clock::time_point _begin{};
+    std::chrono::steady_clock::time_point _end{};
 };
-
-
-
-
-
-
 #endif

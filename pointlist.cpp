@@ -82,7 +82,7 @@ int distance_d_list(double d, Point2DList & list_in, Point2DList & list_out)
 
 	}
 
-	cout << "list_in_path.size = " << list_in_path.size() << endl;
+	//cout << "list_in_path.size = " << list_in_path.size() << endl;
 
 	ClipperLib::Paths list_out_paths;
 
@@ -90,7 +90,7 @@ int distance_d_list(double d, Point2DList & list_in, Point2DList & list_out)
 
 	clip_offset.Execute(list_out_paths, d * scale);
 
-	cout << "list_out_paths.size = " << list_out_paths.size() << endl;
+	//cout << "list_out_paths.size = " << list_out_paths.size() << endl;
 
 	for(ClipperLib::Paths::iterator plit = list_out_paths.begin();
 			plit != list_out_paths.end(); ++plit ){

@@ -67,7 +67,7 @@ Window::Window()
     euler_sliders_layout->addWidget(euler_sliders, 0, 0);
 
     euler_sliders_box->setLayout(euler_sliders_layout);
-    euler_sliders_box->setFixedSize(200, 845);
+    euler_sliders_box->setFixedSize(200, 825);
 
 
     screen_tab = new QTabWidget();
@@ -238,7 +238,7 @@ Window::Window()
     QGroupBox* right_controls_box = new QGroupBox(tr("Right Controls"));
     right_controls_box->setLayout(right_controls);
 
-    right_controls_box->setFixedSize(200, 500);
+    right_controls_box->setFixedSize(270, 500); // was 200
 
 
     QHBoxLayout *main_layout = new QHBoxLayout();
@@ -718,7 +718,7 @@ void Window::selectSurf(int sel_ind)
 
 	cout << "***** selectSurf called: sel_ind = " << sel_ind  << endl;
 
-	for(InputData::SettingsList::iterator it = config_obj.settings_list.begin();
+    for(InputData::SettingsList::iterator it = config_obj.settings_list.begin();
 			it != config_obj.settings_list.end(); ++it) {
 
 		if (sel_ind == cnt) {
@@ -743,7 +743,7 @@ void Window::selectSurf(int sel_ind)
 
 	cout << "selectSurf: init_f5 done." << endl;
 
-	screen_main->colmat_valid = false;
+    screen_main->colmat_valid = false;
 	screen_main->refresh();
 
 }
@@ -906,7 +906,7 @@ void Window::createActions()
     newAct->setStatusTip(tr("Create a new file"));
     connect(newAct, SIGNAL(triggered()), this, SLOT(newFile()));
 
-    openAct = new QAction(QIcon("images/open.png"), tr("&Open..."), this);
+    openAct = new QAction(QIcon(":/icons/images/open.png"), tr("&Open..."), this); 
     openAct->setShortcuts(QKeySequence::Open);
     openAct->setStatusTip(tr("Open an existing file"));
     connect(openAct, SIGNAL(triggered()), this, SLOT(open()));
@@ -916,7 +916,7 @@ void Window::createActions()
     saveAct->setStatusTip(tr("Save the document to disk"));
     connect(saveAct, SIGNAL(triggered()), this, SLOT(save()));
 
-    printAct = new QAction(QIcon("images/print.png"),tr("&Print..."), this);
+    printAct = new QAction(QIcon(":/icons/images/print.png"),tr("&Print..."), this);
     printAct->setShortcuts(QKeySequence::Print);
     printAct->setStatusTip(tr("Print the document"));
     connect(printAct, SIGNAL(triggered()), this, SLOT(print()));
@@ -1019,15 +1019,15 @@ void Window::createActions()
     displayFlowLinesAct->setStatusTip(tr("Display flowlines"));
     connect(displayFlowLinesAct, SIGNAL(triggered()), this, SLOT(displayFlowLines()));
 
-    triangularizeAct = new QAction(QIcon("images/triangul.png"),tr("&Triangularize"), this);
+    triangularizeAct = new QAction(QIcon(":/icons/images/triangul.png"),tr("&Triangularize"), this);
     triangularizeAct->setStatusTip(tr("Triangularize"));
     connect(triangularizeAct, SIGNAL(triggered()), this, SLOT(calcTriangulation()));
 
-    openscadAct = new QAction(QIcon("images/scadexport.png"),tr("&export openSCAD"), this);
+    openscadAct = new QAction(QIcon(":/icons/images/scadexport.png"),tr("&export openSCAD"), this);
     openscadAct->setStatusTip(tr("Export openSCAD"));
     connect(openscadAct, SIGNAL(triggered()), this, SLOT(exportOpenscad()));
 
-    reducetriAct = new QAction(QIcon("images/reducetri.png"),tr("&reduce Triangulation"), this);
+    reducetriAct = new QAction(QIcon(":/icons/images/reducetri.png"),tr("&reduce Triangulation"), this);
     reducetriAct->setStatusTip(tr("Reduce triangulation"));
     connect(reducetriAct, SIGNAL(triggered()), this, SLOT(reduceTriangulation()));
 

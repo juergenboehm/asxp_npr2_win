@@ -1,22 +1,7 @@
-
-
 #include "timing.h"
-
-
-void Timing::start()
-{
-	::gettimeofday(&begin, 0);
-}
-
-void Timing::stop()
-{
-    ::gettimeofday(&current, (struct timezone*) 0);
-
-}
-
-double Timing::elapsed()
-{
-	double used = (current.tv_sec - begin.tv_sec) + ((current.tv_usec
-	            - begin.tv_usec) / 1000000.0F);
-	return used;
+void Timing::start() { _begin = std::chrono::steady_clock::now(); }
+void Timing::stop() { _end = std::chrono::steady_clock::now(); }
+double Timing::elapsed() const {
+    using dsec = std::chrono::duration<double>;
+    return std::chrono::duration_cast<dsec>(_end - _begin).count();
 }

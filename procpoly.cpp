@@ -967,7 +967,7 @@ void ProcPoly::compute_streamfield(int xmax, int ymax)
 			//displayLabel->setText(QString(buf));
 			//displayLabel->repaint();
 
-			cout << "tstx = " << tstx << " tsty = " << tsty << endl;
+			//cout << "tstx = " << tstx << " tsty = " << tsty << endl;
 
 			while (1) {
 
@@ -998,7 +998,7 @@ void ProcPoly::compute_streamfield(int xmax, int ymax)
 
 				}
 
-				cout << "compute streamfield 1" << endl;
+				//cout << "compute streamfield 1" << endl;
 
 				full_plot1->compute_stream_field(xstart, ystart, init_streamfield1);
 
@@ -1015,7 +1015,7 @@ void ProcPoly::compute_streamfield(int xmax, int ymax)
 					init_streamfield2 = true;
 				}
 
-				cout << "compute streamfield 2" << endl;
+				//cout << "compute streamfield 2" << endl;
 
 				full_plot2->compute_stream_field(xstart, ystart, init_streamfield2);
 

@@ -91,8 +91,8 @@
 
      block_setValue = false;
 
-     setMinimumSize(200, 800);
-     setMaximumSize(200, 800);
+     setMinimumSize(200, 770); // was 800 both
+     setMaximumSize(200, 770);
 
  }
 

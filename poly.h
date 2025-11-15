@@ -316,12 +316,13 @@ Poly<C> & Poly<C>::diff(int i)
 	vecIt j = terms.begin();
 
 	while (j < terms.end()) {
-		Term & ti = *j;
+		Term& ti = *j;
 		if (ti.expos[i] > 0) {
 			ti.coef = ti.expos[i] * ti.coef;
 			ti.expos[i]--;
 			++j;
-		} else {
+		}
+		else {
 			terms.erase(j);
 		}
 	}
@@ -377,11 +378,13 @@ Poly<C> & Poly<C>::subst(const Poly<C>* subst_list)
 	return *this;
 }
 
+#if 0
 
 template< class C>
 Poly<C> & Poly<C>::subst_mat(int ndim, C* subst_mat)
 {
-	Poly<C> psubsl[nvars];
+	//Poly<C> psubsl[nvars];
+	Poly<C> psubsl[3];
 
 	for(int i = 0; i < ndim; ++i) {
 		Poly<C> psum(nvars);
@@ -401,6 +404,35 @@ Poly<C> & Poly<C>::subst_mat(int ndim, C* subst_mat)
 	return subst(psubsl);
 }
 
+#endif
+
+#if 1
+
+template< class C>
+Poly<C>& Poly<C>::subst_mat(int ndim, C* subst_mat)
+{
+	// Ersetze VLA durch std::vector mit Laufzeitgröße
+	vector< Poly<C> > psubsl(nvars);
+
+	for (int i = 0; i < ndim; ++i) {
+		Poly<C> psum(nvars);
+		for (int j = 0; j < ndim; ++j) {
+			int ind_ij = i * ndim + j;
+			Poly<C> pacterm(subst_mat[ind_ij], j, 1, nvars);
+			psum.add(pacterm);
+		}
+		psubsl[i] = psum;
+	}
+
+	for (int i = ndim; i < nvars; ++i) {
+		psubsl[i] = Poly<C>(1, i, 1, nvars);
+	}
+
+	// vector ist contiguous: Zeiger an subst(...) übergeben
+	return subst(psubsl.data());
+}
+
+#endif
 
 
 template< class C>

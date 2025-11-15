@@ -34,9 +34,9 @@ int core_alg_01(int deg, const double* poly_coefs, double* palist, double *pblis
 							double* & palist_next, double* & pblist_next, int depth);
 
 
-double binom[POLY_MAX_DEG + 1][POLY_MAX_DEG + 1];
+static double binom[POLY_MAX_DEG + 1][POLY_MAX_DEG + 1];
 
-double coefs_save[POLY_MAX_DEG + 1];
+static double coefs_save[POLY_MAX_DEG + 1];
 
 void print_coefs(int deg, double *poly_coefs)
 {
